@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { google } from "googleapis";
+import { jeRobot, rychleOdeslani } from "@/lib/past-na-roboty";
+import { zapsatZachycene } from "@/lib/zachyceno-pasti";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -91,14 +93,16 @@ export async function POST(req: NextRequest) {
 
     const body = (await req.json()) as ContactPayload & { website?: string; _t?: number };
 
-    // Honeypot spam protection — bots fill hidden fields
-    if (body.website?.trim()) {
+    // Past na roboty: vyplněné skryté pole samo nestačí (prohlížeč ho lidem vyplní automaticky).
+    // Robota nezahazujeme beze stopy – uloží se do záložky „Zachyceno pastí“, bez e-mailů.
+    if (jeRobot(body)) {
+      await zapsatZachycene("kontakt", body, ip);
       return NextResponse.json({ success: true });
     }
 
-    // Timing-based spam protection — form filled in < 2s is likely a bot
-    if (body._t && Date.now() - body._t < 2000) {
-      return NextResponse.json({ success: true });
+    // Rychlé odeslání (< 2 s) už nezahazujeme – hodiny telefonu a serveru se liší; jen do logu.
+    if (rychleOdeslani(body._t)) {
+      console.warn("[kontakt] odesláno do 2 s od načtení – zpracováno normálně");
     }
 
     // Server-side validation

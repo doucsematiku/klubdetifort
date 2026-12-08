@@ -4,6 +4,8 @@ import { google } from "googleapis";
 import { supabaseInsert } from "@/lib/supabase";
 import { allAcksAccepted, type AcksState } from "@/lib/prohlidky-acks";
 import { maxDatumISO, maxDatumLabel } from "@/lib/prohlidky-config";
+import { jeRobot, rychleOdeslani } from "@/lib/past-na-roboty";
+import { zapsatZachycene } from "@/lib/zachyceno-pasti";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -168,8 +170,16 @@ export async function POST(req: NextRequest) {
 
     const body = (await req.json()) as AlternativyPayload;
 
-    if (body.website?.trim()) return NextResponse.json({ success: true });
-    if (body._t && Date.now() - body._t < 2000) return NextResponse.json({ success: true });
+    // Past na roboty: vyplněné skryté pole samo nestačí (prohlížeč ho lidem vyplní automaticky).
+    // Robota nezahazujeme beze stopy – uloží se do záložky „Zachyceno pastí“, bez e-mailů.
+    if (jeRobot(body)) {
+      await zapsatZachycene("prohlídky – jiný termín", body, ip);
+      return NextResponse.json({ success: true });
+    }
+    // Rychlé odeslání (< 2 s) už nezahazujeme – hodiny telefonu a serveru se liší; jen do logu.
+    if (rychleOdeslani(body._t)) {
+      console.warn("[prohlidky/alternativy] odesláno do 2 s od načtení – zpracováno normálně");
+    }
 
     if (
       !body.parentName?.trim() ||

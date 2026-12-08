@@ -263,8 +263,8 @@ export default function CooperationSection() {
             </div>
           )}
 
-          {/* Honeypot — hidden from humans, filled by bots */}
-          <div className="absolute -left-[9999px]" aria-hidden="true">
+          {/* Past na roboty — display:none, aby ji prohlížeč lidem nevyplnil automaticky */}
+          <div className="hidden" aria-hidden="true">
             <label>
               Website
               <input type="text" name="website" tabIndex={-1} autoComplete="off" />

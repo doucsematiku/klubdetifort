@@ -5,6 +5,8 @@ import { findSlotById, isSlotBookable, slotToEventId, type Slot } from "@/lib/pr
 import { insertReservation } from "@/lib/google-calendar";
 import { supabaseInsert } from "@/lib/supabase";
 import { allAcksAccepted, PROHLIDKY_ACKS, type AcksState } from "@/lib/prohlidky-acks";
+import { jeRobot, rychleOdeslani } from "@/lib/past-na-roboty";
+import { zapsatZachycene } from "@/lib/zachyceno-pasti";
 
 /** Vyrenderuje 9 acks jako HTML <ol> seznam pro confirmation email. */
 function renderAcksHtml(): string {
@@ -160,13 +162,15 @@ export async function POST(req: NextRequest) {
 
     const body = (await req.json()) as ReservePayload;
 
-    // Honeypot
-    if (body.website?.trim()) {
+    // Past na roboty: vyplněné skryté pole samo nestačí (prohlížeč ho lidem vyplní automaticky).
+    // Robota nezahazujeme beze stopy – uloží se do záložky „Zachyceno pastí“, bez rezervace a e-mailů.
+    if (jeRobot(body)) {
+      await zapsatZachycene("prohlídky – rezervace", body, ip);
       return NextResponse.json({ success: true });
     }
-    // Timing-based — < 2s = bot
-    if (body._t && Date.now() - body._t < 2000) {
-      return NextResponse.json({ success: true });
+    // Rychlé odeslání (< 2 s) už nezahazujeme – hodiny telefonu a serveru se liší; jen do logu.
+    if (rychleOdeslani(body._t)) {
+      console.warn("[prohlidky/rezervovat] odesláno do 2 s od načtení – zpracováno normálně");
     }
 
     if (

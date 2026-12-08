@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { createInvoice } from "@/lib/fakturoid";
 import { supabaseInsert, supabaseSelect, supabaseUpdate } from "@/lib/supabase";
+import { jeRobot, rychleOdeslani } from "@/lib/past-na-roboty";
+import { zapsatZachycene } from "@/lib/zachyceno-pasti";
 import {
   ACK_PODMINKY,
   ACK_PRESPANI,
@@ -90,10 +92,15 @@ export async function POST(req: NextRequest) {
 
     const body = (await req.json()) as RezervacePayload;
 
-    // Honeypot + timing — boti dostanou „úspěch" a nic se nestane.
-    if (body.website?.trim()) return NextResponse.json({ success: true });
-    if (body._t && Date.now() - body._t < 2000) {
+    // Past na roboty: vyplněné skryté pole samo nestačí (prohlížeč ho lidem vyplní automaticky).
+    // Robot dostane „úspěch“, ale nezmizí beze stopy – uloží se do záložky „Zachyceno pastí“, bez faktury a e-mailů.
+    if (jeRobot(body)) {
+      await zapsatZachycene("přespávačky", body, ip);
       return NextResponse.json({ success: true });
+    }
+    // Rychlé odeslání (< 2 s) už nezahazujeme – hodiny telefonu a serveru se liší; jen do logu.
+    if (rychleOdeslani(body._t)) {
+      console.warn("[prespavky] odesláno do 2 s od načtení – zpracováno normálně");
     }
 
     // ─── Validace ────────────────────────────────────────────────────────

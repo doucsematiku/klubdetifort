@@ -198,8 +198,8 @@ export default function ProhlidkyForm() {
       </p>
 
       <form onSubmit={submit} className="space-y-7">
-        {/* Honeypot */}
-        <div className="absolute -left-[9999px]" aria-hidden="true">
+        {/* Past na roboty — display:none, aby ji prohlížeč lidem nevyplnil automaticky */}
+        <div className="hidden" aria-hidden="true">
           <label>
             Website
             <input type="text" name="website" tabIndex={-1} autoComplete="off" />

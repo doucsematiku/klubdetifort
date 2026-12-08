@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { google } from "googleapis";
+import { jeRobot, rychleOdeslani } from "@/lib/past-na-roboty";
+import { zapsatZachycene } from "@/lib/zachyceno-pasti";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -96,17 +98,20 @@ export async function POST(req: NextRequest) {
 
     const formData = await req.formData();
 
-    // Honeypot spam protection — bots fill hidden fields
-    const honeypot = (formData.get("website") as string)?.trim() ?? "";
-    if (honeypot) {
-      // Silently reject but return success to not alert bots
+    // Past na roboty: vyplněné skryté pole samo nestačí (prohlížeč ho lidem vyplní automaticky).
+    // Robota nezahazujeme beze stopy – uloží se do záložky „Zachyceno pastí“, bez e-mailů.
+    const textovaPole: Record<string, string> = {};
+    formData.forEach((hodnota, pole) => {
+      if (typeof hodnota === "string") textovaPole[pole] = hodnota;
+    });
+    if (jeRobot(textovaPole)) {
+      await zapsatZachycene("spolupráce", textovaPole, ip);
       return NextResponse.json({ success: true });
     }
 
-    // Timing-based spam protection — form filled in < 2s is likely a bot
-    const formLoadedAt = Number(formData.get("_t") ?? "0");
-    if (formLoadedAt > 0 && Date.now() - formLoadedAt < 2000) {
-      return NextResponse.json({ success: true });
+    // Rychlé odeslání (< 2 s) už nezahazujeme – hodiny telefonu a serveru se liší; jen do logu.
+    if (rychleOdeslani(formData.get("_t"))) {
+      console.warn("[spolupráce] odesláno do 2 s od načtení – zpracováno normálně");
     }
 
     const name = (formData.get("name") as string)?.trim();

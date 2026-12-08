@@ -10,6 +10,8 @@ import {
   type PrazdninyDayIso,
 } from "@/lib/sheets-prazdniny";
 import { createInvoice } from "@/lib/fakturoid";
+import { jeRobot, rychleOdeslani } from "@/lib/past-na-roboty";
+import { zapsatZachycene } from "@/lib/zachyceno-pasti";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -60,14 +62,16 @@ export async function POST(req: NextRequest) {
 
     const body = (await req.json()) as RegisterPayload;
 
-    // Honeypot
-    if (body.website?.trim()) {
+    // Past na roboty: vyplněné skryté pole samo nestačí (prohlížeč ho lidem vyplní automaticky).
+    // Robota nezahazujeme beze stopy – uloží se do záložky „Zachyceno pastí“, bez faktury a e-mailů.
+    if (jeRobot(body)) {
+      await zapsatZachycene("prázdniny", body, ip);
       return NextResponse.json({ success: true });
     }
 
-    // Timing — pod 2 s je s velkou pravděpodobností bot
-    if (body._t && Date.now() - body._t < 2000) {
-      return NextResponse.json({ success: true });
+    // Rychlé odeslání (< 2 s) už nezahazujeme – hodiny telefonu a serveru se liší; jen do logu.
+    if (rychleOdeslani(body._t)) {
+      console.warn("[prazdniny-register] odesláno do 2 s od načtení – zpracováno normálně");
     }
 
     // ─── Validace ────────────────────────────────────────────────────────
