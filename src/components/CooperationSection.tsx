@@ -107,8 +107,12 @@ export default function CooperationSection() {
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setStatus("sending");
+    const honeypot = (
+      (e.target as HTMLFormElement).querySelector('input[name="website"]') as HTMLInputElement | null
+    )?.value ?? "";
     try {
       const body = new FormData();
+      body.append("website", honeypot);
       body.append("name", form.name);
       body.append("email", form.email);
       body.append("phone", form.phone);
