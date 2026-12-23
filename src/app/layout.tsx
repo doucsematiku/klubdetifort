@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Caveat, Inter } from "next/font/google";
 import CookieConsent from "@/components/CookieConsent";
+import { KLUB, WEB } from "@/lib/klub";
+import { OG_OBRAZEK } from "@/lib/metadata-stranky";
 import "./globals.css";
 
 const GA_ID = "G-CPMW5HK86C";
@@ -39,12 +41,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Vzdělávací klub na BIO farmě Fořt | Individuální vzdělávání v Krkonoších",
+  title: "Klub dětí Fořt | Klub pro domškoláky na BIO farmě v Krkonoších",
   description:
-    "Komunitní vzdělávací klub pro děti na individuálním vzdělávání. BIO farma Fořt u Vrchlabí — příroda, vzdělávání, komunita. Startujeme od září 2026.",
+    "Vzdělávací klub pro děti na individuálním vzdělávání (domškoláky) na BIO farmě Fořt u Vrchlabí. Příroda, vzdělávání a malá parta dětí.",
   keywords: [
     "individuální vzdělávání",
-    "domácí škola",
+    "domácí vzdělávání",
+    "domškola",
     "domškoláci",
     "bio farma",
     "Krkonoše",
@@ -52,9 +55,12 @@ export const metadata: Metadata = {
     "komunitní vzdělávání",
     "Fořt",
     "Vrchlabí",
+    "Trutnov",
+    "Hostinné",
+    "Jilemnice",
     "Černý Důl",
   ],
-  metadataBase: new URL("https://klubdetifort.cz"),
+  metadataBase: new URL(WEB),
   icons: {
     icon: [
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
@@ -63,20 +69,13 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   openGraph: {
-    title: "Vzdělávací klub na BIO farmě Fořt",
+    title: "Klub dětí Fořt | Klub pro domškoláky na BIO farmě v Krkonoších",
     description:
-      "Komunitní vzdělávací klub pro děti na individuálním vzdělávání. Startujeme září 2026.",
+      "Vzdělávací klub pro děti na individuálním vzdělávání (domškoláky) na BIO farmě Fořt u Vrchlabí.",
+    siteName: KLUB.nazev,
     locale: "cs_CZ",
     type: "website",
-    url: "https://klubdetifort.cz",
-    images: [
-      {
-        url: "/images/logo_fort.png",
-        width: 800,
-        height: 800,
-        alt: "Vzdělávací klub Farma Fořt — logo",
-      },
-    ],
+    images: [OG_OBRAZEK],
   },
   robots: {
     index: true,
@@ -85,9 +84,8 @@ export const metadata: Metadata = {
   verification: {
     google: "LPpW2qBwkAd86nZsJdsKC0X-6Wr8d88HV1K33ZRDGZg",
   },
-  alternates: {
-    canonical: "https://klubdetifort.cz",
-  },
+  // Kanonickou adresu má každá stránka svoji (metadataStranky). Tady být nesmí:
+  // podstránky by ji zdědily a tvářily se jako kopie úvodní stránky.
 };
 
 export default function RootLayout({

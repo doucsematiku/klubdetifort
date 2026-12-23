@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { History, Images, Sun } from "lucide-react";
 import Galerie from "@/components/Galerie";
 import Hory from "@/components/design/Hory";
 import Maskot from "@/components/maskot/Maskot";
+import { metadataStranky } from "@/lib/metadata-stranky";
 
-export const metadata: Metadata = {
-  title: "Galerie — letní akce pro děti | Klub Fořt",
-  description:
-    "Fotky z letní akce pro děti na BIO farmě Fořt — tvoření, výlety, potok a společné dny v přírodě.",
-};
+export const metadata = metadataStranky({
+  titulek: "Galerie: letní akce pro děti na farmě v Krkonoších | Klub dětí Fořt",
+  popis:
+    "Fotky z letní akce pro děti na BIO farmě Fořt u Vrchlabí: tvoření, výlety, potok a společné dny v přírodě.",
+  cesta: "/galerie",
+});
 
 /** Vybrané fotky z letní akce. Ostatní necháváme stranou kvůli soukromí dětí. */
 const FOTKY = [

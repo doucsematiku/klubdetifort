@@ -1,26 +1,17 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { CalendarDays, MapPin, Phone, Sprout, Users } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProhlidkyForm from "@/components/ProhlidkyForm";
 import Hory from "@/components/design/Hory";
+import { metadataStranky } from "@/lib/metadata-stranky";
 
-export const metadata: Metadata = {
-  title: "Domluvte si prohlídku areálu | Klub dětí Farma Fořt",
-  description:
-    "Domluvte si individuální prohlídku areálu Vzdělávacího klubu Farma Fořt. Navrhněte nám termíny, které vám vyhovují, a my se ozveme s konkrétním časem.",
-  alternates: {
-    canonical: "https://klubdetifort.cz/prohlidky",
-  },
-  openGraph: {
-    title: "Domluvte si prohlídku areálu | Klub dětí Farma Fořt",
-    description:
-      "Individuální prohlídky areálu Klubu dětí Farma Fořt — navrhněte termín, který vám vyhovuje.",
-    url: "https://klubdetifort.cz/prohlidky",
-    type: "website",
-  },
-};
+export const metadata = metadataStranky({
+  titulek: "Prohlídka klubu pro domškoláky na farmě Fořt | Klub dětí Fořt",
+  popis:
+    "Domluvte si individuální prohlídku areálu Vzdělávacího klubu Farma Fořt u Vrchlabí. Navrhněte nám termíny, které vám vyhovují, a my se ozveme s konkrétním časem.",
+  cesta: "/prohlidky",
+});
 
 /** Ikona místo odrážky — znak „•" zůstává pro čtečky, oko vidí ikonu. */
 function Odrazka({ ikona: Ikona }: { ikona: typeof Users }) {

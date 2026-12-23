@@ -17,10 +17,19 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
-  // letní program skončil a stránka se z něj stala archivem — staré odkazy
-  // (letáky, e-maily, výsledky vyhledávání) musí dál fungovat
   async redirects() {
     return [
+      // web má jednu adresu, bez www (jinak ho vyhledávače berou jako dva weby).
+      // Parametry z odkazů v e-mailech zůstávají. Obrázky a formuláře
+      // přesměrování vynechává, e-maily si obrázky berou z www.
+      {
+        source: "/:cesta((?!api/|images/).*)",
+        has: [{ type: "host", value: "www.klubdetifort.cz" }],
+        destination: "https://klubdetifort.cz/:cesta",
+        permanent: true,
+      },
+      // letní program skončil a stránka se z něj stala archivem — staré odkazy
+      // (letáky, e-maily, výsledky vyhledávání) musí dál fungovat
       {
         source: "/prazdninovy-program",
         destination: "/probehle-akce",

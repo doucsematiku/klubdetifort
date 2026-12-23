@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, Droplets, Flame, Images, Mountain, TreePine } from "lucide-react";
@@ -6,20 +5,14 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Hory from "@/components/design/Hory";
 import Maskot from "@/components/maskot/Maskot";
+import { metadataStranky } from "@/lib/metadata-stranky";
 
-export const metadata: Metadata = {
-  title: "Proběhlé akce pro děti | Klub dětí Fořt",
-  description:
-    "Archiv akcí Klubu dětí Fořt — letní čtyřdenní program v přírodě BIO farmy Fořt (14.–17. 7. 2026) a fotky z něj.",
-  alternates: { canonical: "https://klubdetifort.cz/probehle-akce" },
-  openGraph: {
-    title: "Proběhlé akce — Klub dětí Fořt",
-    description:
-      "Ohlédnutí za letní akcí pro děti na BIO farmě Fořt v Krkonoších.",
-    type: "website",
-    locale: "cs_CZ",
-  },
-};
+export const metadata = metadataStranky({
+  titulek: "Proběhlé akce pro děti | Klub dětí Fořt",
+  popis:
+    "Archiv akcí Klubu dětí Fořt — letní čtyřdenní program v přírodě BIO farmy Fořt v Krkonoších (14.–17. 7. 2026) a fotky z něj.",
+  cesta: "/probehle-akce",
+});
 
 /** Pět fotek do ohlédnutí. Celá galerie je na /galerie. */
 const FOTKY = [

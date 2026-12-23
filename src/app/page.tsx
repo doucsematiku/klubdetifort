@@ -16,7 +16,6 @@ import {
   MapPin,
   Moon,
   Palette,
-  Plus,
   Salad,
   Smile,
   Sprout,
@@ -36,8 +35,13 @@ import StickyCta from "@/components/design/StickyCta";
 import SnapRadek from "@/components/design/SnapRadek";
 import FotoPas from "@/components/design/FotoPas";
 import Maskot from "@/components/maskot/Maskot";
+import JsonLd from "@/components/JsonLd";
+import { DalsiStranky, Otazky } from "@/components/TextovaStranka";
 import { PRESPAVKY_AKTIVNI } from "@/lib/prespavky";
 import { HLEDAME_PRUVODKYNI, KOTVA_PRUVODKYNE } from "@/lib/hledame-pruvodkyni";
+import { KLUB, OTAZKY_HLAVNI, STRANKA, ZAPIS } from "@/lib/klub";
+import { metadataStranky } from "@/lib/metadata-stranky";
+import { klubLd, otazkyLd, webLd } from "@/lib/strukturovana-data";
 
 /** Hodnoty klubu — každá karta má vlastní ikonu a barvu (bento). */
 const HODNOTY: { title: string; text: string; ikona: LucideIcon; styl: string; bublina: string; nadpis: string; popis: string }[] = [
@@ -188,9 +192,19 @@ function Odrazka({ children, tmava = false }: { children: React.ReactNode; tmava
   );
 }
 
+export const metadata = metadataStranky({
+  titulek: "Klub pro domškoláky na BIO farmě Fořt | Vrchlabí, Trutnov, Krkonoše",
+  popis:
+    "Vzdělávací klub pro děti na individuálním vzdělávání (domškoláky), od předškoláků do 5. třídy. BIO farma Fořt, 12 minut od Vrchlabí, 25 minut od Trutnova. Po–St 8–16, 1 až 3 dny v týdnu.",
+  cesta: "",
+});
+
 export default function Home() {
   return (
     <>
+      <JsonLd data={klubLd()} />
+      <JsonLd data={webLd()} />
+      <JsonLd data={otazkyLd(OTAZKY_HLAVNI)} />
       <Header />
 
       <main className="flex-1">
@@ -245,9 +259,10 @@ export default function Home() {
                 „Pevné kořeny pro svobodný let."
               </p>
               <p className="hero-in [animation-delay:300ms] text-base sm:text-lg text-white/85 leading-relaxed mb-8 max-w-xl">
-                Komunitní prostor pro děti na individuálním vzdělávání.
-                Příroda Krkonoš, život na farmě a radost z poznávání —
-                to vše v malé a bezpečné skupince.
+                Komunitní prostor pro děti na individuálním vzdělávání
+                (domškoláky), od předškoláků do 5.&nbsp;třídy. Příroda Krkonoš,
+                život na farmě a&nbsp;radost z&nbsp;poznávání — to vše v&nbsp;malé
+                a&nbsp;bezpečné skupince kousek od Vrchlabí.
               </p>
               <div className="hero-in [animation-delay:380ms] flex flex-col sm:flex-row gap-3">
                 <a
@@ -264,20 +279,34 @@ export default function Home() {
                 </a>
               </div>
               {/* nenápadné, ale vidět hned na první obrazovce */}
-              {HLEDAME_PRUVODKYNI && (
-                <a
-                  href={`#${KOTVA_PRUVODKYNE}`}
-                  className="hero-in [animation-delay:460ms] mt-6 inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-2 text-sm text-white/90 ring-1 ring-white/20 backdrop-blur-md hover:bg-white/20 transition-colors"
+              <div className="mt-6 flex flex-col items-start gap-3">
+                <Link
+                  href="/zapis"
+                  className="hero-in [animation-delay:440ms] inline-flex min-h-11 items-center gap-2.5 rounded-full bg-white/10 px-4 py-2 text-sm text-white/90 ring-1 ring-white/20 backdrop-blur-md hover:bg-white/20 transition-colors"
                 >
-                  <HandHeart aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-orange" />
+                  <CalendarDays aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-orange" />
                   <span>
-                    Hledáme průvodce / průvodkyni do týmu{" "}
+                    Zápis na školní rok {ZAPIS.rok}{" "}
                     <span className="font-semibold text-orange whitespace-nowrap">
                       Více&nbsp;→
                     </span>
                   </span>
-                </a>
-              )}
+                </Link>
+                {HLEDAME_PRUVODKYNI && (
+                  <a
+                    href={`#${KOTVA_PRUVODKYNE}`}
+                    className="hero-in [animation-delay:500ms] inline-flex min-h-11 items-center gap-2.5 rounded-full bg-white/10 px-4 py-2 text-sm text-white/90 ring-1 ring-white/20 backdrop-blur-md hover:bg-white/20 transition-colors"
+                  >
+                    <HandHeart aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-orange" />
+                    <span>
+                      Hledáme průvodce / průvodkyni do týmu{" "}
+                      <span className="font-semibold text-orange whitespace-nowrap">
+                        Více&nbsp;→
+                      </span>
+                    </span>
+                  </a>
+                )}
+              </div>
             </div>
           </div>
 
@@ -326,6 +355,32 @@ export default function Home() {
                 <p className="text-white/55 text-xs text-center">
                   Termíny navrhujete vy
                 </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============ ZÁPIS na další školní rok ============ */}
+        {/* rok a termíny jsou v src/lib/klub.ts (ZAPIS) */}
+        <section id="zapis" className="bg-white pt-12 sm:pt-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="reveal relative overflow-hidden rounded-[2rem] bg-sun p-6 shadow-soft sm:p-10">
+              <Sprout aria-hidden="true" className="pointer-events-none absolute -right-6 -bottom-8 h-44 w-44 text-orange/20" />
+              <div className="relative grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
+                <div>
+                  <p className="eyebrow text-brown mb-3">Už teď myslíme na příští rok</p>
+                  <h2 className="mb-3 text-[1.9rem] font-extrabold leading-[1.08] text-dark sm:text-4xl">
+                    Zápis na školní rok <span className="whitespace-nowrap">{ZAPIS.rok}</span>
+                  </h2>
+                  <p className="max-w-2xl leading-relaxed text-brown sm:text-lg">
+                    Jsme malá parta, nejvýš {KLUB.nejvicDeti} dětí, a&nbsp;proto je počet míst
+                    omezený. Chtěli byste k&nbsp;nám {ZAPIS.od}? Dejte nám o&nbsp;sobě vědět,
+                    k&nbsp;ničemu vás to nezavazuje.
+                  </p>
+                </div>
+                <Link href="/zapis" className="btn btn-forest btn-shine text-base sm:text-lg whitespace-nowrap">
+                  Mám zájem o místo →
+                </Link>
               </div>
             </div>
           </div>
@@ -823,55 +878,14 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="space-y-3">
-                {[
-                  {
-                    q: "Jak funguje individuální vzdělávání?",
-                    a: "Vaše dítě zůstává zapsáno na kmenové škole a absolvuje pravidelná pololetní přezkoušení. Vy jako rodiče zůstáváte hlavními garanty vzdělávání. My poskytujeme inspirativní prostředí, zázemí a metodickou podporu.",
-                  },
-                  {
-                    q: "Kdo jsou průvodci?",
-                    a: "Naši průvodci nejsou učiteli ve smyslu školského zákona. Jsou to mentoři, kteří dětem pomáhají s jejich individuálními plány a rozvojem. Provází je na cestě poznáním s laskavostí a respektem.",
-                  },
-                  {
-                    q: "Nemáme ještě schválené IV. Pomůžete nám?",
-                    a: "Ano. Pomůžeme vám s procesem přihlášení k individuálnímu vzdělávání i s hledáním vhodné kmenové školy. Stačí se nám ozvat.",
-                  },
-                  {
-                    q: "Jaký je právní rámec?",
-                    a: "Jsme komunitní vzdělávací program spolku Vzdělávací centrum Doučse z.s. Nejsme školou, mateřskou školou ani registrovanou dětskou skupinou. Účast probíhá na základě soukromoprávní smlouvy.",
-                  },
-                  {
-                    q: "Kde se to nachází?",
-                    a: "BIO farma Fořt leží v Černém Dole u Rudníku, nedaleko Vrchlabí, přímo v srdci Krkonoš. Adresa: Fořt 29, 543 44.",
-                  },
-                ].map((faq, i) => (
-                  <details
-                    key={faq.q}
-                    open={i === 0}
-                    className="faq group reveal rounded-3xl bg-white shadow-soft open:shadow-lift transition-shadow"
-                  >
-                    <summary className="flex items-center justify-between gap-4 p-5 sm:p-7">
-                      <h3 className="font-bold text-dark text-[1.05rem] sm:text-lg leading-snug">{faq.q}</h3>
-                      <span aria-hidden="true" className="faq-chevron flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-forest-pale text-forest group-open:bg-orange group-open:text-dark">
-                        <Plus className="h-5 w-5" />
-                      </span>
-                    </summary>
-                    <div className="px-5 pb-6 sm:px-7 sm:pb-7 -mt-1">
-                      <p className="text-brown leading-relaxed text-[0.95rem]">
-                        {faq.a}
-                      </p>
-                      {faq.q === "Kdo jsou průvodci?" && (
-                        <Link
-                          href="/pruvodkyne"
-                          className="mt-4 inline-flex items-center gap-2 rounded-full bg-forest-pale px-4 py-2 text-sm font-semibold text-forest transition hover:bg-forest hover:text-white"
-                        >
-                          Poznejte naši průvodkyni →
-                        </Link>
-                      )}
-                    </div>
-                  </details>
-                ))}
+              {/* texty otázek jsou v src/lib/klub.ts, čtou je i vyhledávače */}
+              <Otazky otazky={OTAZKY_HLAVNI} />
+
+              <div className="reveal mt-12 sm:mt-16">
+                <h3 className="mb-5 text-center font-display text-2xl font-extrabold text-dark sm:text-3xl">
+                  Víc pro domškoláky
+                </h3>
+                <DalsiStranky stranky={Object.values(STRANKA)} />
               </div>
             </div>
           </div>

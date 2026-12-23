@@ -1,20 +1,20 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { DoorOpen, HandHeart, Heart, Leaf, Quote, Sprout } from "lucide-react";
 import { PRUVODKYNE } from "@/lib/medailonky";
+import { metadataStranky } from "@/lib/metadata-stranky";
 import { HLEDAME_PRUVODKYNI, ODKAZ_PRUVODKYNE } from "@/lib/hledame-pruvodkyni";
 import Hory from "@/components/design/Hory";
 import StickyCta from "@/components/design/StickyCta";
 import PruvodkyneFotky from "@/components/PruvodkyneFotky";
 import Maskot from "@/components/maskot/Maskot";
 
-export const metadata: Metadata = {
-  title: "Kdo bude s dětmi | Klub Fořt",
-  description:
-    "Průvodkyně Klubíku Fořt — kdo je s dětmi celý rok a s čím do klubíku přichází.",
-  alternates: { canonical: "https://klubdetifort.cz/pruvodkyne" },
-};
+export const metadata = metadataStranky({
+  titulek: "Průvodkyně: kdo bude s dětmi | Klub dětí Fořt",
+  popis:
+    "Poznejte průvodkyni klubu pro domškoláky na BIO farmě Fořt v Krkonoších: kdo je s dětmi a s čím do klubíku přichází.",
+  cesta: "/pruvodkyne",
+});
 
 /** Natočení polaroidů pod textem — střídá se, ať řada působí ručně. */
 const NATOCENI = ["-rotate-[2.5deg]", "rotate-[2deg]", "-rotate-[1deg]", "rotate-[2.5deg]"];

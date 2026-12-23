@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ZmenitSouhlas } from "@/components/CookieConsent";
 import Hory from "@/components/design/Hory";
 import { HLEDAME_PRUVODKYNI, ODKAZ_PRUVODKYNE } from "@/lib/hledame-pruvodkyni";
+import { STRANKA } from "@/lib/klub";
 
 export default function Footer() {
   return (
@@ -13,7 +14,7 @@ export default function Footer() {
       </div>
       <div className="dot-grid">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-28 sm:py-16 lg:pb-16">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             {/* Brand */}
             <div>
               <div className="flex items-center gap-3 mb-4">
@@ -103,16 +104,29 @@ export default function Footer() {
 
             {/* Links */}
             <div>
-              <h3 className="text-orange font-bold mb-4 text-sm uppercase tracking-[0.14em]">Na stránce</h3>
+              <h3 className="text-orange font-bold mb-4 text-sm uppercase tracking-[0.14em]">O klubíku</h3>
               <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm md:grid-cols-1">
-                <p><a href="#o-nas" className="hover:text-orange transition-colors">O nás</a></p>
-                <p><a href="#program" className="hover:text-orange transition-colors">Program</a></p>
-                <p><a href="#zazemi" className="hover:text-orange transition-colors">Zázemí</a></p>
-                <p><a href="#spoluprace" className="hover:text-orange transition-colors">Spolupráce</a></p>
+                <p><a href="/#o-nas" className="hover:text-orange transition-colors">O nás</a></p>
+                <p><a href="/#program" className="hover:text-orange transition-colors">Program</a></p>
+                <p><a href="/#zazemi" className="hover:text-orange transition-colors">Zázemí</a></p>
+                <p><Link href="/prohlidky" className="hover:text-orange transition-colors">Prohlídky</Link></p>
+                <p><a href="/#spoluprace" className="hover:text-orange transition-colors">Spolupráce</a></p>
                 {HLEDAME_PRUVODKYNI && (
                   <p><a href={ODKAZ_PRUVODKYNE} className="hover:text-orange transition-colors">Hledáme průvodce/průvodkyni</a></p>
                 )}
-                <p><a href="#kontakt" className="hover:text-orange transition-colors">Kontakt</a></p>
+                <p><a href="/#kontakt" className="hover:text-orange transition-colors">Kontakt</a></p>
+              </div>
+            </div>
+
+            {/* Stránky pro domškoláky (src/lib/klub.ts) */}
+            <div>
+              <h3 className="text-orange font-bold mb-4 text-sm uppercase tracking-[0.14em]">Pro domškoláky</h3>
+              <div className="grid gap-y-2 text-sm">
+                {Object.values(STRANKA).map((s) => (
+                  <p key={s.href}>
+                    <Link href={s.href} className="hover:text-orange transition-colors">{s.nazev}</Link>
+                  </p>
+                ))}
               </div>
             </div>
           </div>

@@ -24,8 +24,13 @@ const initialForm: FormData = {
   gdpr: false,
 };
 
-export default function ContactForm() {
-  const [form, setForm] = useState<FormData>(initialForm);
+export default function ContactForm({
+  vychoziZprava = "",
+}: {
+  /** Předvyplněná zpráva, např. ze stránky zápisu. Rodič ji může přepsat. */
+  vychoziZprava?: string;
+}) {
+  const [form, setForm] = useState<FormData>({ ...initialForm, message: vychoziZprava });
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [formLoadedAt] = useState(() => Date.now());
 
@@ -149,6 +154,7 @@ export default function ContactForm() {
             className="w-full min-h-[3.25rem] px-4 py-3 rounded-2xl border border-beige-dark bg-cream/70 text-base text-dark placeholder:text-brown-light/50 hover:border-brown-light/40 focus:bg-white focus:outline-none focus:ring-4 focus:ring-orange/25 focus:border-orange transition-all"
           >
             <option value="">Vyberte...</option>
+            <option value="předškolák">Předškolák</option>
             <option value="1">1. třída</option>
             <option value="2">2. třída</option>
             <option value="3">3. třída</option>

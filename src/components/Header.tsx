@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PRESPAVKY_AKTIVNI } from "@/lib/prespavky";
 import { HLEDAME_PRUVODKYNI, ODKAZ_PRUVODKYNE } from "@/lib/hledame-pruvodkyni";
+import { STRANKA, ZAPIS } from "@/lib/klub";
 
 /**
  * Menu drží jen pár položek — sekce hlavní stránky jsou schované
@@ -18,6 +19,13 @@ const O_KLUBIKU = [
   { label: "Aktivity", href: "/#aktivity" },
   { label: "Pro rodiče", href: "/#pro-rodice" },
   { label: "Spolupráce", href: "/#spoluprace" },
+];
+
+const PRO_DOMSKOLAKY = [
+  { label: STRANKA.zapis.nazev, href: STRANKA.zapis.href },
+  { label: STRANKA.krkonose.nazev, href: STRANKA.krkonose.href },
+  { label: STRANKA.praha.nazev, href: STRANKA.praha.href },
+  { label: STRANKA.jakZacit.nazev, href: STRANKA.jakZacit.href },
 ];
 
 const FOTKY = [
@@ -53,7 +61,7 @@ function Dropdown({
             <a
               key={it.href}
               href={it.href}
-              className="flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium text-dark hover:bg-forest-pale hover:text-forest transition-colors"
+              className="flex items-center justify-between gap-3 whitespace-nowrap rounded-2xl px-4 py-2.5 text-sm font-medium text-dark hover:bg-forest-pale hover:text-forest transition-colors"
             >
               {it.label}
               <ArrowRight aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-forest/40" />
@@ -136,6 +144,14 @@ export default function Header() {
             {/* Desktop nav — 4 položky + 2 tlačítka */}
             <nav className="hidden lg:flex items-center gap-1">
               <Dropdown label="O klubíku" items={O_KLUBIKU} />
+              <Dropdown label="Pro domškoláky" items={PRO_DOMSKOLAKY} />
+              {/* na užší liště je zápis jen v nabídce „Pro domškoláky" */}
+              <Link
+                href={STRANKA.zapis.href}
+                className="hidden xl:block whitespace-nowrap rounded-full bg-sun px-3 py-2 text-dark text-sm font-bold hover:bg-orange transition-colors"
+              >
+                Zápis {ZAPIS.rok}
+              </Link>
               {/* přespávačky jen se zapnutým vypínačem (src/lib/prespavky.ts) */}
               {PRESPAVKY_AKTIVNI && (
                 <Link
@@ -160,16 +176,17 @@ export default function Header() {
                   <a
                     href={ODKAZ_PRUVODKYNE}
                     title="Hledáme průvodce / průvodkyni do týmu"
-                    className="-ml-2 mr-1 text-[10px] font-bold uppercase tracking-wide bg-forest-pale text-forest rounded-full px-1.5 py-0.5 hover:bg-forest hover:text-white transition-colors"
+                    className="hidden xl:block -ml-2 mr-1 text-[10px] font-bold uppercase tracking-wide bg-forest-pale text-forest rounded-full px-1.5 py-0.5 hover:bg-forest hover:text-white transition-colors"
                   >
                     hledáme
                   </a>
                 )}
               </span>
               <Dropdown label="Fotky" items={FOTKY} />
+              {/* na užší liště stačí „Mám zájem", vede na stejné místo */}
               <a
                 href="/#kontakt"
-                className="rounded-full px-3 py-2 text-dark text-sm font-semibold hover:bg-white/80 hover:text-forest transition-colors"
+                className="hidden xl:block rounded-full px-3 py-2 text-dark text-sm font-semibold hover:bg-white/80 hover:text-forest transition-colors"
               >
                 Kontakt
               </a>
@@ -232,6 +249,15 @@ export default function Header() {
       {mobileOpen && (
         <div className="lg:hidden bg-cream border-t border-beige-dark max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain shadow-lift">
           <nav className="max-w-7xl mx-auto px-4 pt-4 pb-8 flex flex-col">
+            <Link
+              href={STRANKA.zapis.href}
+              onClick={zavri}
+              className="hero-in mb-4 flex items-center justify-between gap-3 rounded-2xl bg-sun px-4 py-3.5 font-display text-[1.05rem] font-bold text-dark shadow-soft"
+            >
+              {STRANKA.zapis.nazev}
+              <ArrowRight aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-orange-hover" />
+            </Link>
+
             <p className="hero-in eyebrow text-brown-light pt-1 pb-2">
               O klubíku
             </p>
@@ -246,6 +272,25 @@ export default function Header() {
                 >
                   {link.label}
                 </a>
+              ))}
+            </div>
+
+            <p className="hero-in eyebrow text-brown-light pt-6 pb-2 [animation-delay:200ms]">
+              Pro domškoláky
+            </p>
+            <div className="flex flex-col gap-2">
+              {/* zápis má vlastní dlaždici nahoře */}
+              {PRO_DOMSKOLAKY.filter((link) => link.href !== STRANKA.zapis.href).map((link, i) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={zavri}
+                  style={{ animationDelay: `${210 + i * 30}ms` }}
+                  className="hero-in flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3.5 font-display text-[1.05rem] font-semibold leading-snug text-dark shadow-soft"
+                >
+                  {link.label}
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-forest/40" />
+                </Link>
               ))}
             </div>
 

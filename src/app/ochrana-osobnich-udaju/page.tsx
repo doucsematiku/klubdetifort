@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CalendarDays, Check, ShieldCheck } from "lucide-react";
 import Hory from "@/components/design/Hory";
+import { metadataStranky } from "@/lib/metadata-stranky";
 
-export const metadata: Metadata = {
-  title: "Zásady zpracování osobních údajů | Klub Fořt",
-  description:
+export const metadata = metadataStranky({
+  titulek: "Zásady zpracování osobních údajů | Klub Fořt",
+  popis:
     "Jak Vzdělávací centrum Doučse z.s. zpracovává osobní údaje zájemců, rodičů a dětí ve Vzdělávacím klubu Farma Fořt a v aplikaci klubu.",
-};
+  cesta: "/ochrana-osobnich-udaju",
+});
 
 /** Kapitola zásad. */
 function Section({
