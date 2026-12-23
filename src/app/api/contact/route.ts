@@ -74,6 +74,15 @@ interface ContactPayload {
   gdpr: boolean;
 }
 
+/** Text z formuláře bezpečně do HTML mailu. */
+function html(text: string | undefined): string {
+  return String(text ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 // Simple in-memory rate limiter
 const submissions = new Map<string, number>();
 const RATE_LIMIT_MS = 60_000; // 1 minute between submissions
@@ -136,11 +145,21 @@ export async function POST(req: NextRequest) {
       "5": "5. třída",
     };
 
+    // Klíče musí sedět s volbami v ContactForm.tsx.
     const ivLabels: Record<string, string> = {
-      ano: "Ano, již na IV",
-      zvazuji: "Zvažujeme přechod",
-      ne: "Ne, zatím ne",
+      ano: "Ano, máme schválené IV",
+      planuji: "Teprve plánujeme",
+      zajima: "Chceme se dozvědět víc",
     };
+
+    // Texty od rodičů jdou do HTML mailu vždy ošetřené.
+    const jmeno = html(body.parentName);
+    const email = html(body.email);
+    const telefon = html(body.phone);
+    const dite = html(body.childName);
+    const rocnik = html(gradeLabels[body.childGrade] ?? body.childGrade);
+    const iv = html(ivLabels[body.ivStatus] ?? body.ivStatus);
+    const zprava = html(body.message);
 
     // Append to Google Sheet first (so it's saved even if email fails)
     await appendToSheet(body, gradeLabels, ivLabels);
@@ -155,14 +174,14 @@ export async function POST(req: NextRequest) {
       html: `
         <h2>Nový zájemce o Vzdělávací klub Farma Fořt</h2>
         <table style="border-collapse:collapse;font-family:sans-serif;">
-          <tr><td style="padding:6px 12px;font-weight:bold;">Rodič:</td><td style="padding:6px 12px;">${body.parentName}</td></tr>
-          <tr><td style="padding:6px 12px;font-weight:bold;">Email:</td><td style="padding:6px 12px;"><a href="mailto:${body.email}">${body.email}</a></td></tr>
-          <tr><td style="padding:6px 12px;font-weight:bold;">Telefon:</td><td style="padding:6px 12px;"><a href="tel:${body.phone}">${body.phone}</a></td></tr>
-          ${body.childName ? `<tr><td style="padding:6px 12px;font-weight:bold;">Dítě:</td><td style="padding:6px 12px;">${body.childName}</td></tr>` : ""}
-          ${body.childGrade ? `<tr><td style="padding:6px 12px;font-weight:bold;">Ročník:</td><td style="padding:6px 12px;">${gradeLabels[body.childGrade] ?? body.childGrade}</td></tr>` : ""}
-          ${body.ivStatus ? `<tr><td style="padding:6px 12px;font-weight:bold;">Individuální vzdělávání:</td><td style="padding:6px 12px;">${ivLabels[body.ivStatus] ?? body.ivStatus}</td></tr>` : ""}
+          <tr><td style="padding:6px 12px;font-weight:bold;">Rodič:</td><td style="padding:6px 12px;">${jmeno}</td></tr>
+          <tr><td style="padding:6px 12px;font-weight:bold;">Email:</td><td style="padding:6px 12px;"><a href="mailto:${email}">${email}</a></td></tr>
+          <tr><td style="padding:6px 12px;font-weight:bold;">Telefon:</td><td style="padding:6px 12px;"><a href="tel:${telefon}">${telefon}</a></td></tr>
+          ${dite ? `<tr><td style="padding:6px 12px;font-weight:bold;">Dítě:</td><td style="padding:6px 12px;">${dite}</td></tr>` : ""}
+          ${rocnik ? `<tr><td style="padding:6px 12px;font-weight:bold;">Ročník:</td><td style="padding:6px 12px;">${rocnik}</td></tr>` : ""}
+          ${iv ? `<tr><td style="padding:6px 12px;font-weight:bold;">Individuální vzdělávání:</td><td style="padding:6px 12px;">${iv}</td></tr>` : ""}
         </table>
-        ${body.message ? `<h3>Zpráva:</h3><p style="white-space:pre-wrap;">${body.message}</p>` : ""}
+        ${zprava ? `<h3>Zpráva:</h3><p style="white-space:pre-wrap;">${zprava}</p>` : ""}
         <hr style="margin-top:20px;border:none;border-top:1px solid #ddd;">
         <p style="font-size:12px;color:#999;">Odesláno z formuláře na klubdetifort.cz</p>
       `,
@@ -175,9 +194,9 @@ export async function POST(req: NextRequest) {
       subject: "Děkujeme za váš zájem — Vzdělávací klub Farma Fořt",
       html: `
         <div style="font-family:sans-serif;max-width:560px;margin:0 auto;">
-          <h2 style="color:#2d5a27;">Děkujeme, ${body.parentName}!</h2>
+          <h2 style="color:#2d5a27;">Děkujeme, ${jmeno}!</h2>
           <p>Vaši zprávu jsme přijali a brzy se vám ozveme.</p>
-          ${body.childName ? `<p>Těšíme se, že ${body.childName} by mohl/a být součástí našeho klubu!</p>` : ""}
+          ${dite ? `<p>Těšíme se, že ${dite} by mohl/a být součástí našeho klubu!</p>` : ""}
           <p>Pokud máte zatím jakékoliv dotazy, neváhejte nám napsat na
             <a href="mailto:reditel@doucse.cz">reditel@doucse.cz</a> nebo zavolat na
             <a href="tel:+420775917363">775 917 363</a>.

@@ -168,7 +168,10 @@ export default function ZapisPage() {
                 .
               </p>
               <div className="relative bg-white rounded-[2rem] p-6 sm:p-10 shadow-lift">
-                <ContactForm vychoziZprava={`Máme zájem o místo ${ZAPIS.od} (školní rok ${ZAPIS.rok}).`} />
+                <ContactForm
+                  vychoziZprava={`Máme zájem o místo ${ZAPIS.od} (školní rok ${ZAPIS.rok}).`}
+                  popisekRocniku={`Ročník ${ZAPIS.od}`}
+                />
               </div>
             </div>
           </section>

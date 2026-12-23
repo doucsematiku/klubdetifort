@@ -26,9 +26,12 @@ const initialForm: FormData = {
 
 export default function ContactForm({
   vychoziZprava = "",
+  popisekRocniku = "Ročník",
 }: {
   /** Předvyplněná zpráva, např. ze stránky zápisu. Rodič ji může přepsat. */
   vychoziZprava?: string;
+  /** U zápisu na další rok má být jasné, že jde o ročník od září. */
+  popisekRocniku?: string;
 }) {
   const [form, setForm] = useState<FormData>({ ...initialForm, message: vychoziZprava });
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
@@ -145,7 +148,7 @@ export default function ContactForm({
         {/* Grade */}
         <div>
           <label htmlFor="childGrade" className="block text-sm font-semibold text-dark mb-1.5 pl-1">
-            Ročník ZŠ
+            {popisekRocniku}
           </label>
           <select
             id="childGrade"
