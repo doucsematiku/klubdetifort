@@ -57,7 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : []),
     {
       url: `${WEB}/pruvodkyne`,
-      lastModified: "2026-11-01",
+      lastModified: "2026-12-29",
       changeFrequency: "monthly",
       priority: 0.85,
     },

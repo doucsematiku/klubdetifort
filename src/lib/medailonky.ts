@@ -15,6 +15,16 @@ export const MEDAILONEK_COOKIE = "medailonky_kod";
  */
 export type Fotka = { src: string; popis: string; pozice?: string };
 
+/** Krátký údaj s ikonou — to, co rodiče zajímá nejdřív. */
+export type Fakt = {
+  ikona: "vzdelani" | "praxe" | "bavi" | "pravidla";
+  nadpis: string;
+  text: string;
+};
+
+/** Pevná mezera za jednopísmennou předložkou a za „1.“, ať nezůstanou samy na konci řádku. */
+const bezSirotku = (s: string) => s.replace(/(?<=^|\s)([kvszouaiKVSZOUAI]|\d\.) /g, "$1\u00A0");
+
 export type Pruvodkyne = {
   /** klíč do formuláře souhlasu */
   id: string;
@@ -25,6 +35,8 @@ export type Pruvodkyne = {
   /** jedna věta pod jméno — nic, co se mění podle rozpisu služeb */
   podtitul: string;
   odstavce: string[];
+  /** čtyři krátké údaje, vypíšou se za druhým odstavcem */
+  fakta?: Fakt[];
   /** portréty — z nich se po schválení vybere jeden */
   fotky: Fotka[];
   /** dvě fotky z klubíku pod text, ať karta není jen portrét a písmo */
@@ -62,5 +74,50 @@ export const PRUVODKYNE: Pruvodkyne[] = [
     ],
     otazka:
       "Text vychází z vašeho dokumentu, jen je učesaný do odstavců a s opravenými překlepy. Obě profilovky jsme nechali vedle sebe.",
+  },
+  {
+    // text i fotky schválila Lilly 29. 12. 2026
+    id: "lilly",
+    jmeno: "Lilly Beranová",
+    titul: "Mgr.",
+    role: "průvodkyně",
+    podtitul: "vystudovaná učitelka, maminka sedmiletého synka",
+    odstavce: [
+      "Jsem vystudovaná učitelka a teď průvodkyně v klubíku. S dětmi jsem ráda venku a záleží mi na tom, aby věcem rozuměly a mohly je samy objevovat.",
+      "Děti jsou pro mě malí přátelé. Hledala jsem místo, kde je jim dobře, kde mohou svobodně objevovat svět a být samy sebou.",
+      "Mám ráda přírodu a zvířata. Při studiu jsem se starala o papoušky šedé a pomáhala zkoumat, jak přemýšlejí. Doma máme dvě kočky, králíka a morče. Se synkem rádi poznáváme okolí Jilemnice.",
+      "Chovejme se k sobě hezky. Lilly",
+    ].map(bezSirotku),
+    fakta: [
+      {
+        ikona: "vzdelani" as const,
+        nadpis: "Vzdělání",
+        text: "Dějepis a společenské vědy jsem vystudovala na pedagogické fakultě v Liberci, předtím na Univerzitě Karlově.",
+      },
+      {
+        ikona: "praxe" as const,
+        nadpis: "Praxe s dětmi",
+        text: "Učila jsem na gymnáziu v Jilemnici a byla třídní v primě. Vedla jsem kroužky Věda nás baví pro 1. stupeň a děti na příměstských táborech.",
+      },
+      {
+        ikona: "bavi" as const,
+        nadpis: "Co mě baví",
+        text: "Zpěv, hra na ukulele, tvoření a projekty, ve kterých si děti zkusí věci z běžného života. A procházky s dětmi, třeba za kozlíky a krávami.",
+      },
+      {
+        ikona: "pravidla" as const,
+        nadpis: "Volnost a ohleduplnost",
+        text: "Děti potřebují prostor objevovat a postupně se osamostatnit. Svoboda ale jde ruku v ruce s ohleduplností k ostatním.",
+      },
+    ].map((f) => ({ ...f, text: bezSirotku(f.text) })),
+    fotky: [
+      { src: "/images/pruvodkyne/lilly-1.jpg", popis: "portrét" },
+      { src: "/images/pruvodkyne/lilly-2.jpg", popis: "v přírodě" },
+    ],
+    zeZivota: [
+      { src: "/images/klubik/klubik-47.jpg", popis: "děti u potoka" },
+      { src: "/images/klubik/klubik-31.jpg", popis: "opékání těsta nad ohněm" },
+      { src: "/images/klubik/klubik-38.jpg", popis: "malování na dece" },
+    ],
   },
 ];

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { DoorOpen, HandHeart, Heart, Leaf, Quote, Sprout } from "lucide-react";
@@ -6,13 +7,14 @@ import { metadataStranky } from "@/lib/metadata-stranky";
 import { HLEDAME_PRUVODKYNI, ODKAZ_PRUVODKYNE } from "@/lib/hledame-pruvodkyni";
 import Hory from "@/components/design/Hory";
 import StickyCta from "@/components/design/StickyCta";
+import PruvodkyneFakta from "@/components/PruvodkyneFakta";
 import PruvodkyneFotky from "@/components/PruvodkyneFotky";
 import Maskot from "@/components/maskot/Maskot";
 
 export const metadata = metadataStranky({
   titulek: "Průvodkyně: kdo bude s dětmi | Klub dětí Fořt",
   popis:
-    "Poznejte průvodkyni klubu pro domškoláky na BIO farmě Fořt v Krkonoších: kdo je s dětmi a s čím do klubíku přichází.",
+    "Poznejte průvodkyně klubu pro domškoláky na BIO farmě Fořt v Krkonoších: kdo je s dětmi a s čím do klubíku přichází.",
   cesta: "/pruvodkyne",
 });
 
@@ -169,12 +171,10 @@ export default function PruvodkynePage() {
                             );
                           }
                           return (
-                            <p
-                              key={i}
-                              className="text-[1.0625rem] leading-[1.8] text-brown"
-                            >
-                              {o}
-                            </p>
+                            <Fragment key={i}>
+                              <p className="text-[1.0625rem] leading-[1.8] text-brown">{o}</p>
+                              {i === 1 && p.fakta && <PruvodkyneFakta fakta={p.fakta} />}
+                            </Fragment>
                           );
                         })}
                       </div>
