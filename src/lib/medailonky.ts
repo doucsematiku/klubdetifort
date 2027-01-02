@@ -158,7 +158,6 @@ export const PRUVODKYNE: Pruvodkyne[] = [
     zeZivota: [
       { src: "/images/pruvodkyne/lucie-2.jpg", popis: "Lucie v Krkonoších, v pozadí Sněžka" },
       { src: "/images/klubik/klubik-23.jpg", popis: "ozdoba z drátu a kamínků" },
-      { src: "/images/klubik/klubik-51.jpg", popis: "společné zkoumání nálezu na dece" },
     ],
   },
 ];
