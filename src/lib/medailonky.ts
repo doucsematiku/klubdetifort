@@ -120,4 +120,45 @@ export const PRUVODKYNE: Pruvodkyne[] = [
       { src: "/images/klubik/klubik-38.jpg", popis: "malování na dece" },
     ],
   },
+  {
+    // text schválila Lucie 1. 1. 2027
+    id: "lucie",
+    jmeno: "Lucie Frantová",
+    titul: "Ing.",
+    role: "průvodkyně",
+    podtitul: "vystudovaná krajinná inženýrka, chovatelka koz",
+    odstavce: [
+      "Ekologické výchově jsem se věnovala už při škole a potom jako lektorka. Miluji dlouhé procházky krkonošskou přírodou.",
+      "Narodila jsem se v Praze, ale už 25 let žiji s rodinou v Krkonoších. Zajímá mě ekologie, zdravé životní prostředí, zdravé jídlo a lokální soběstačnost.",
+      "Těším se na vaše děti. Lucie",
+    ].map(bezSirotku),
+    fakta: [
+      {
+        ikona: "vzdelani" as const,
+        nadpis: "Vzdělání",
+        text: "Krajinné inženýrství jsem vystudovala na Lesnické fakultě v Praze na Suchdole.",
+      },
+      {
+        ikona: "praxe" as const,
+        nadpis: "Praxe s dětmi",
+        text: "Pracovala jsem jako lektorka ve středisku ekologické výchovy SEVER v Horním Maršově. Ve Vrchlabí jsem doučovala matematiku k přijímačkám.",
+      },
+      {
+        ikona: "bavi" as const,
+        nadpis: "Co mě baví",
+        text: "Tvoření z přírodních materiálů, nejraději z vlny. Ráda pracuji i s drátem a korálky.",
+      },
+      {
+        ikona: "pravidla" as const,
+        nadpis: "Kozy a domácí sýr",
+        text: "S mužem chováme kozy, které spásají louky národního parku. Z jejich mléka vyrábíme v sezóně čerstvý sýr.",
+      },
+    ].map((f) => ({ ...f, text: bezSirotku(f.text) })),
+    fotky: [{ src: "/images/pruvodkyne/lucie-1.jpg", popis: "portrét se psem" }],
+    zeZivota: [
+      { src: "/images/pruvodkyne/lucie-2.jpg", popis: "Lucie v Krkonoších, v pozadí Sněžka" },
+      { src: "/images/klubik/klubik-23.jpg", popis: "ozdoba z drátu a kamínků" },
+      { src: "/images/klubik/klubik-51.jpg", popis: "společné zkoumání nálezu na dece" },
+    ],
+  },
 ];
