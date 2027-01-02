@@ -121,7 +121,6 @@ export const OTAZKY_HLAVNI: Otazka[] = [
   {
     q: "Kdo jsou průvodci?",
     a: "Naši průvodci nejsou učiteli ve smyslu školského zákona. Jsou to mentoři, kteří dětem pomáhají s jejich individuálními plány a rozvojem. Provází je na cestě poznáním s laskavostí a respektem.",
-    odkaz: { href: "/pruvodkyne", text: "Poznejte naši průvodkyni" },
   },
   {
     q: "Nemáme ještě schválené IV. Pomůžete nám?",

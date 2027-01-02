@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { redirect } from "next/navigation";
-import { Backpack, Check, ChevronDown, Moon, MoonStar, Plus, Star } from "lucide-react";
+import { Backpack, Check, ChevronDown, Moon, MoonStar, Plus } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PrespavkyForm from "@/components/PrespavkyForm";
@@ -754,62 +754,6 @@ export default function PrespavkyPage() {
                     </li>
                   ))}
                 </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ============ LENKA ============ */}
-        <section className="relative overflow-hidden bg-white py-16 sm:py-24">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-12 sm:gap-16 items-center">
-              <div className="relative isolate mx-auto h-56 w-56 sm:h-64 sm:w-64">
-                <div aria-hidden="true" className="absolute -inset-10 -z-10 rounded-full bg-sun/70 blur-2xl" />
-                {/* oběžná dráha s hvězdičkou */}
-                <div aria-hidden="true" className="spin-slow absolute -inset-5 rounded-full border-2 border-dashed border-moss/60">
-                  <Star className="absolute -top-3 left-1/2 h-6 w-6 -translate-x-1/2 text-orange" fill="currentColor" />
-                  <span className="absolute -bottom-1.5 left-[18%] h-3 w-3 rounded-full bg-forest" />
-                </div>
-                <div className="reveal-zoom blob blob-morph relative h-full w-full overflow-hidden shadow-lift">
-                  <Image
-                    src="/images/pruvodkyne/lenka-1.jpg"
-                    alt="Lenka Formánková, průvodkyně"
-                    width={512}
-                    height={512}
-                    className="h-full w-full object-cover object-[50%_25%]"
-                  />
-                </div>
-                <span aria-hidden="true" className="float-slow icon-bubble absolute -bottom-3 -right-3 h-14 w-14 rotate-[8deg] rounded-2xl bg-night text-sun shadow-lift [--r:8deg]">
-                  <MoonStar className="h-7 w-7" />
-                </span>
-              </div>
-              <div className="reveal text-center sm:text-left">
-                <p className="eyebrow text-forest mb-4">
-                  Kdo bude s dětmi
-                </p>
-                <h2 className="text-[2.1rem] leading-[1.05] sm:text-5xl font-extrabold text-dark mb-4">
-                  Mgr. Lenka Formánková
-                </h2>
-                <p className="text-brown text-[1.05rem] leading-relaxed mb-6">
-                  Přespávačky vede naše průvodkyně Lenka — sociální pedagožka,
-                  maminka domškolačky a lektorka zážitkových a tvořivých kurzů
-                  pro děti. S dětmi stráví celý víkend, od příjezdu po
-                  vyzvednutí. Cokoliv budete potřebovat, napište jí na{" "}
-                  <a href="mailto:detivpoho@gmail.com" className="text-forest font-semibold underline decoration-orange decoration-2 underline-offset-2">
-                    detivpoho@gmail.com
-                  </a>{" "}
-                  nebo volejte{" "}
-                  <a href="tel:+420777584150" className="text-forest font-semibold underline decoration-orange decoration-2 underline-offset-2 whitespace-nowrap">
-                    777 584 150
-                  </a>
-                  .
-                </p>
-                <a
-                  href="/pruvodkyne"
-                  className="btn btn-outline"
-                >
-                  Přečíst si Lenčin medailonek →
-                </a>
               </div>
             </div>
           </div>

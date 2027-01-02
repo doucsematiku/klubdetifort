@@ -10,7 +10,7 @@ const PROD = "https://klubdetifort.cz";
 const [, , LOCAL = "http://localhost:3099", ...rest] = process.argv;
 const CESTY = rest.length
   ? rest
-  : ["/", "/prespavky", "/pruvodkyne", "/prohlidky", "/galerie", "/ze-zivota-klubiku", "/probehle-akce", "/pro-nove-rodice", "/dekujeme", "/ochrana-osobnich-udaju"];
+  : ["/", "/prespavky", "/prohlidky", "/galerie", "/ze-zivota-klubiku", "/probehle-akce", "/pro-nove-rodice", "/dekujeme", "/ochrana-osobnich-udaju"];
 
 async function vytez(page, url) {
   await page.goto(url, { waitUntil: "networkidle", timeout: 90000 });

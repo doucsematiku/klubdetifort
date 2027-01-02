@@ -6,7 +6,7 @@ const require = createRequire("C:/Users/Uživatel/Vývoje_claude/fajnsprava-sync
 const { chromium } = require("playwright");
 
 const [, , base, out, mode = "mobile", ...rest] = process.argv;
-const paths = rest.length ? rest : ["/", "/prespavky", "/pruvodkyne", "/prohlidky", "/galerie", "/ze-zivota-klubiku", "/probehle-akce"];
+const paths = rest.length ? rest : ["/", "/prespavky", "/prohlidky", "/galerie", "/ze-zivota-klubiku", "/probehle-akce"];
 fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 const ctx = await browser.newContext(

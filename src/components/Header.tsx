@@ -164,24 +164,16 @@ export default function Header() {
                   </span>
                 </Link>
               )}
-              <span className="flex items-center">
-                <Link
-                  href="/pruvodkyne"
-                  className="rounded-full px-3 py-2 text-dark text-sm font-semibold hover:bg-white/80 hover:text-forest transition-colors"
+              {/* vede rovnou na formulář spolupráce (src/lib/hledame-pruvodkyni.ts) */}
+              {HLEDAME_PRUVODKYNI && (
+                <a
+                  href={ODKAZ_PRUVODKYNE}
+                  title="Hledáme průvodce / průvodkyni do týmu"
+                  className="hidden xl:block whitespace-nowrap rounded-full bg-forest-pale px-3 py-2 text-forest text-sm font-semibold hover:bg-forest hover:text-white transition-colors"
                 >
-                  Průvodkyně
-                </Link>
-                {/* štítek vede rovnou na formulář spolupráce (src/lib/hledame-pruvodkyni.ts) */}
-                {HLEDAME_PRUVODKYNI && (
-                  <a
-                    href={ODKAZ_PRUVODKYNE}
-                    title="Hledáme průvodce / průvodkyni do týmu"
-                    className="hidden xl:block -ml-2 mr-1 text-[10px] font-bold uppercase tracking-wide bg-forest-pale text-forest rounded-full px-1.5 py-0.5 hover:bg-forest hover:text-white transition-colors"
-                  >
-                    hledáme
-                  </a>
-                )}
-              </span>
+                  Hledáme průvodce
+                </a>
+              )}
               <Dropdown label="Fotky" items={FOTKY} />
               {/* na užší liště stačí „Mám zájem", vede na stejné místo */}
               <a
@@ -313,19 +305,11 @@ export default function Header() {
                   <ArrowRight aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-orange" />
                 </Link>
               )}
-              <Link
-                href="/pruvodkyne"
-                onClick={zavri}
-                className="hero-in [animation-delay:280ms] flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 font-display text-[1.05rem] font-semibold text-dark shadow-soft"
-              >
-                Průvodkyně
-                <ArrowRight aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-forest/40" />
-              </Link>
               {HLEDAME_PRUVODKYNI && (
                 <a
                   href={ODKAZ_PRUVODKYNE}
                   onClick={zavri}
-                  className="hero-in [animation-delay:295ms] flex items-center justify-between gap-3 rounded-2xl bg-forest-pale px-4 py-3 text-sm font-semibold text-forest shadow-soft"
+                  className="hero-in [animation-delay:280ms] flex items-center justify-between gap-3 rounded-2xl bg-forest-pale px-4 py-3 text-sm font-semibold text-forest shadow-soft"
                 >
                   Hledáme průvodce / průvodkyni do týmu
                   <ArrowRight aria-hidden="true" className="h-4 w-4 flex-shrink-0" />

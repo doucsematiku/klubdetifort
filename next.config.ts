@@ -28,6 +28,13 @@ const nextConfig: NextConfig = {
         destination: "https://klubdetifort.cz/:cesta",
         permanent: true,
       },
+      // stránka s medailonky od 2. 1. 2027 na webu není (docs/DESIGN.md) —
+      // staré odkazy a výsledky vyhledávání vedou na hlavní stránku
+      {
+        source: "/pruvodkyne",
+        destination: "/",
+        permanent: true,
+      },
       // letní program skončil a stránka se z něj stala archivem — staré odkazy
       // (letáky, e-maily, výsledky vyhledávání) musí dál fungovat
       {

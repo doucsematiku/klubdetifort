@@ -49,7 +49,7 @@ Zobrazení v září: `/` 60 %, `/prespavky` 22 %, `/pruvodkyne` 10 %, `/galerie
 Kravička z loga (bílé telátko se žlutými skvrnami, absolventská čepička, zelený šátek) v pravém dolním rohu —
 stejný princip jako Jurťáček (jurtyujezirka.cz) a Jirka (skiverleih.cz). Na počítači celá postava s cedulkou
 a bublinou s tipy, na telefonu kulatý avatar nad lepicí lištou (StickyCta), bublina po klepnutí.
-- Texty a tlačítka: `texty.ts` — varianta `klub` (hlavní, průvodkyně, galerie, deník, archiv → Domluvit prohlídku)
+- Texty a tlačítka: `texty.ts` — varianta `klub` (hlavní, galerie, deník, archiv → Domluvit prohlídku)
   a `prespavky` (→ Přihlásit dítě, telefon Lenky). Tipy jen pravdivé věci, které jsou i jinde na webu.
 - Obrázky: `public/maskot/fortacek-postava.webp` + `fortacek-avatar.webp` ze zdroje
   `scripts/maskot-zdroj/fortacek-kling.png` (Kling IMAGE 3.0, 28. 9. 2026) skriptem
@@ -58,6 +58,8 @@ a bublinou s tipy, na telefonu kulatý avatar nad lepicí lištou (StickyCta), b
 - Uklidí se u formulářů (#kontakt, #prihlaska), u patičky na počítači a dokud je otevřená lišta souhlasu.
 
 ## Pravidla
+- **Medailonky na web nepatří** (Ivan, 2. 1. 2027). Stránka `/pruvodkyne` i fotky k ní jsou pryč, adresa vede na
+  hlavní stránku. Rodiče dostanou medailonky v PDF e-mailem, na webu jsou jen fotky ze života klubíku.
 1. Texty 1:1 — ani čárka, ani pomlčka, ani emoji. Nové prvky jsou jen dekorace bez textu
    (ikony, tvary, fotky s `alt=""`). Kontrola: `node scripts/kontrola-textu.mjs http://localhost:3099 [/cesta…]`
    porovná texty, odkazy, pole formulářů a alty s produkcí (Playwright bere z `Vývoje_claude/fajnsprava-sync`);

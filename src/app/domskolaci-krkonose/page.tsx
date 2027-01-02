@@ -204,9 +204,9 @@ export default function DomskolaciKrkonosePage() {
                   STRANKA.zapis,
                   STRANKA.jakZacit,
                   {
-                    href: "/pruvodkyne",
-                    nazev: "Kdo bude s dětmi",
-                    popis: "Seznamte se s naší průvodkyní.",
+                    href: "/ze-zivota-klubiku",
+                    nazev: "Ze života klubíku",
+                    popis: "Co děti v klubu dělají, i s fotkami.",
                   },
                   {
                     href: "/galerie",

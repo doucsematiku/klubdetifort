@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: WEB,
-      lastModified: "2026-12-24",
+      lastModified: "2027-01-02",
       changeFrequency: "weekly",
       priority: 1,
     },
@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${WEB}/domskolaci-krkonose`,
-      lastModified: "2026-12-24",
+      lastModified: "2027-01-02",
       changeFrequency: "monthly",
       priority: 0.95,
     },
@@ -55,12 +55,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
           },
         ]
       : []),
-    {
-      url: `${WEB}/pruvodkyne`,
-      lastModified: "2026-12-29",
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
     {
       url: `${WEB}/ze-zivota-klubiku`,
       lastModified: "2026-10-27",
